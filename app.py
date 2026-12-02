@@ -2,7 +2,7 @@
 
 Run locally:  streamlit run app/app.py
 All calculations come from strategy.py, which is identical to the functions in the notebook
-(tests/test_consistency.py). With the default settings the app reproduces Table 1 of the prospectus.
+(tests/test_consistency.py). With the default settings the app reproduces Table 2 of the prospectus.
 """
 import sys
 from pathlib import Path
@@ -25,7 +25,7 @@ COLORS = {S: "#14532D", B: "#6B6B6B", M: "#A6A6A6", "EW": "#B08D2E"}
 ASSET_COLORS = {"SPY": "#14532D", "IEF": "#C8CEC9", "GLD": "#B08D2E"}
 CURRENCIES = ["US dollars", "Euros, unhedged", "Euros, hedged", "Euros, recommended (bonds hedged)"]
 LOOKBACK_DAYS = {1: 21, 3: 63, 6: 126, 12: 252, 24: 504}
-# the prospectus settings: the app reproduces Table 1 with these
+# the prospectus settings: the app reproduces Table 2 with these
 DEFAULTS = {"lookback": 12, "freq": "Monthly", "cost": 10, "start_year": 2006, "gold": True,
             "currency": "US dollars", "amount": 100_000}
 
@@ -144,7 +144,7 @@ period = f"{net.index[0]:%b %Y} – {net.index[-1]:%b %Y}"
 
 # ---------------------------------------------------------------- headline numbers
 if is_default:
-    st.success("These are the prospectus settings: the numbers match Table 1 of the prospectus.", icon=":material/check_circle:")
+    st.success("These are the prospectus settings: the numbers match Table 2 of the prospectus.", icon=":material/check_circle:")
 else:
     st.info("Settings differ from the prospectus. Use the button in the sidebar to go back.", icon=":material/tune:")
 st.subheader(f"Strategy vs 60/40, {period}, net of costs, in {cfg['currency'][0].lower() + cfg['currency'][1:] if cfg['currency'] != 'US dollars' else 'US dollars'}")
