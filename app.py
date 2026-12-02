@@ -21,8 +21,8 @@ FX_SERIES = "EXR/D.USD.EUR.SP00.A"                    # ECB EUR/USD reference ra
 EURIBOR_SERIES = "FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA"  # ECB 3-month Euribor, monthly average
 REPO_URL = "https://github.com/joaojleitao/fm_C"
 S, B, M = "Inverse-vol (strategy)", "60/40 (primary benchmark)", "SPY buy & hold"
-COLORS = {S: "#1f4e79", B: "#c0504d", M: "#7f7f7f", "EW": "#c9a227"}
-ASSET_COLORS = {"SPY": "#1f4e79", "IEF": "#8fb3d9", "GLD": "#c9a227"}
+COLORS = {S: "#14532D", B: "#6B6B6B", M: "#A6A6A6", "EW": "#B08D2E"}
+ASSET_COLORS = {"SPY": "#14532D", "IEF": "#C8CEC9", "GLD": "#B08D2E"}
 CURRENCIES = ["US dollars", "Euros, unhedged", "Euros, hedged", "Euros, recommended (bonds hedged)"]
 LOOKBACK_DAYS = {1: 21, 3: 63, 6: 126, 12: 252, 24: 504}
 # the prospectus settings: the app reproduces Table 1 with these
