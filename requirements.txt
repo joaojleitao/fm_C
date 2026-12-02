@@ -1,0 +1,7 @@
+# Streamlit app dependencies (pinned to tested versions).
+# Python 3.11+ is required (pandas 3.x). On Streamlit Community Cloud choose Python 3.12 under "Advanced settings".
+streamlit==1.67.0
+pandas==3.1.1
+numpy==2.5.5
+yfinance==1.8.0
+plotly==7.2.0
