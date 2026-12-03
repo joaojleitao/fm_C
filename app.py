@@ -296,8 +296,5 @@ day by day, with only the bond ETF (IEF) hedged.
 **Consistency.** Every number comes from `strategy.py`, whose functions are identical to the notebook's (checked by an automated test).
 Inverse volatility is not full risk parity: it ignores correlations.
 
-**AI disclosure.** Built with Claude Code (Anthropic) and reviewed with independent AI reviewer agents and OpenAI Codex; checked with automated
-tests and an independent re-implementation of the backtest.
-
 Source code: {REPO_URL}
 """)
