@@ -290,7 +290,7 @@ Euribor. Sample fixed at {DATA_START} – {END_DATE}.
 
 **Benchmarks.** 60/40 SPY/IEF and equal weight, rebalanced monthly; SPY buy and hold. All start in cash on the same date and pay the same costs.
 
-**Euro views.** Unhedged: (1 + R$)·FXₜ₋₁/FXₜ − 1. Hedged: (1 + R$)·exp(rf€ − rf$) − 1 (monthly hedge, covered interest parity approximation). Recommended: the same conversions applied
+**Euro views.** Unhedged: (1 + R\\$)·FXₜ₋₁/FXₜ − 1. Hedged: (1 + R\\$)·exp(rf€ − rf\\$) − 1 (monthly hedge, covered interest parity approximation). Recommended: the same conversions applied
 day by day, with only the bond ETF (IEF) hedged.
 
 **Consistency.** Every number comes from `strategy.py`, whose functions are identical to the notebook's (checked by an automated test).
