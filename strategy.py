@@ -65,9 +65,17 @@ def download_ecb(series_key, start, end):
     Used for the EUR/USD reference rate ('EXR/D.USD.EUR.SP00.A': US dollars per 1 euro, daily) and
     3-month Euribor ('FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA': monthly average, % per year).
     """
+    import time
     url = (f"https://data-api.ecb.europa.eu/service/data/{series_key}"
            f"?format=csvdata&startPeriod={start}&endPeriod={end}")
-    raw = pd.read_csv(url, usecols=["TIME_PERIOD", "OBS_VALUE"])
+    for attempt in range(1, 5):                        # the ECB API sometimes answers 503 (busy): retry
+        try:
+            raw = pd.read_csv(url, usecols=["TIME_PERIOD", "OBS_VALUE"])
+            break
+        except Exception:
+            if attempt == 4:
+                raise
+            time.sleep(10 * attempt)
     values = pd.to_numeric(raw["OBS_VALUE"], errors="coerce")    # holidays have no value -> NaN
     series = pd.Series(values.values, index=pd.to_datetime(raw["TIME_PERIOD"])).dropna().sort_index()
     if series.empty:
